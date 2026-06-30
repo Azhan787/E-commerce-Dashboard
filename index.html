@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoult Dev Studio | E-commerce Dashboard</title> <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Qoult Dev Studio | E-commerce Dashboard</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="ri-store-3-fill"></i>
+                <span>Qoult Studio</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="ri-dashboard-line"></i><span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-page="products">
+                    <i class="ri-shopping-bag-3-line"></i><span>Products</span>
+                </a>
+                <a href="#" class="nav-link" data-page="orders">
+                    <i class="ri-file-list-3-line"></i><span>Orders</span>
+                </a>
+                <a href="#" class="nav-link" data-page="customers">
+                    <i class="ri-user-3-line"></i><span>Customers</span>
+                </a>
+                <a href="#" class="nav-link" data-page="analytics">
+                    <i class="ri-bar-chart-box-line"></i><span>Analytics</span>
+                </a>
+                <a href="#" class="nav-link" data-page="settings">
+                    <i class="ri-settings-4-line"></i><span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link logout" id="logout-btn">
+                    <i class="ri-logout-box-r-line"></i><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="menu-toggle" id="menu-toggle"><i class="ri-menu-line"></i></div>
+                <div class="search-bar">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="global-search" placeholder="Search orders, products, customers...">
+                    <div class="search-results" id="search-results"></div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="notif-btn">
+                        <i class="ri-notification-3-line"></i>
+                        <span class="badge" id="notif-badge">3</span>
+                    </button>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-header">
+                            <h4>Notifications</h4><button id="mark-read-btn">Mark all read</button>
+                        </div>
+                        <div class="notif-item unread"><i class="ri-shopping-cart-2-line"></i>
+                            <div>
+                                <p>New order #ORD-7358 received</p><span>2 min ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-item unread"><i class="ri-user-add-line"></i>
+                            <div>
+                                <p>New customer registered</p><span>15 min ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-item unread"><i class="ri-alert-line"></i>
+                            <div>
+                                <p>Low stock alert: Nike Air Alpha</p><span>1 hr ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-profile" id="user-profile-btn">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="Admin">
+                        <span>Admin</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <a href="#" data-page="settings"><i class="ri-user-settings-line"></i> My Profile</a>
+                        <a href="#" data-page="settings"><i class="ri-settings-4-line"></i> Settings</a>
+                        <hr>
+                        <a href="#" id="logout-profile"><i class="ri-logout-box-r-line"></i> Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==================== DASHBOARD PAGE ==================== -->
+            <div class="page active" id="page-dashboard">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <div>
+                            <h1>Dashboard Overview</h1>
+                            <p class="subtitle">Welcome back, Admin! Here's what's happening.</p>
+                        </div>
+                        <button class="btn-primary" id="download-report-btn">
+                            <i class="ri-download-cloud-2-line"></i> Download Report
+                        </button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon sales"><i class="ri-money-dollar-circle-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Sales</h3>
+                                <p>$124,563.00</p>
+                                <span class="trend up"><i class="ri-arrow-up-line"></i> +12% this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orders"><i class="ri-shopping-cart-2-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Orders</h3>
+                                <p>1,452</p>
+                                <span class="trend up"><i class="ri-arrow-up-line"></i> +5% this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon customers"><i class="ri-user-add-line"></i></div>
+                            <div class="stat-info">
+                                <h3>New Customers</h3>
+                                <p>349</p>
+                                <span class="trend down"><i class="ri-arrow-down-line"></i> -2% this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon products"><i class="ri-stack-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Products</h3>
+                                <p>892</p>
+                                <span class="trend up"><i class="ri-arrow-up-line"></i> +8% this month</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="charts-grid">
+                        <div class="chart-card large">
+                            <div class="card-header">
+                                <h3>Revenue Analytics</h3>
+                                <select class="chart-select" id="revenue-period">
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+                            <div class="chart-container"><canvas id="revenueChart"></canvas></div>
+                        </div>
+                        <div class="chart-card small">
+                            <div class="card-header">
+                                <h3>Sales by Category</h3>
+                            </div>
+                            <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="orders-section">
+                        <div class="card-header">
+                            <h3>Recent Orders</h3>
+                            <a href="#" class="view-all" data-page="orders">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="orders-table" id="recent-orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Product</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-orders-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PRODUCTS PAGE ==================== -->
+            <div class="page" id="page-products">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <div>
+                            <h1>Products</h1>
+                            <p class="subtitle">Manage your product inventory</p>
+                        </div>
+                        <button class="btn-primary" id="add-product-btn"><i class="ri-add-line"></i> Add
+                            Product</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="filter-input" id="product-search" placeholder="Search products...">
+                        <select class="chart-select" id="product-category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Home">Home</option>
+                            <option value="Beauty">Beauty</option>
+                        </select>
+                        <select class="chart-select" id="product-status-filter">
+                            <option value="">All Status</option>
+                            <option value="In Stock">In Stock</option>
+                            <option value="Low Stock">Low Stock</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="products-grid"></div>
+                </div>
+            </div>
+
+            <!-- ==================== ORDERS PAGE ==================== -->
+            <div class="page" id="page-orders">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <div>
+                            <h1>Orders</h1>
+                            <p class="subtitle">Track and manage all orders</p>
+                        </div>
+                        <button class="btn-primary" id="export-orders-btn"><i class="ri-download-2-line"></i> Export
+                            CSV</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="filter-input" id="order-search"
+                            placeholder="Search by order ID or customer...">
+                        <select class="chart-select" id="order-status-filter">
+                            <option value="">All Status</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="orders-section">
+                        <div class="table-responsive">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Product</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-orders-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="pagination" id="orders-pagination"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== CUSTOMERS PAGE ==================== -->
+            <div class="page" id="page-customers">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <div>
+                            <h1>Customers</h1>
+                            <p class="subtitle">View and manage your customer base</p>
+                        </div>
+                        <button class="btn-primary"><i class="ri-user-add-line"></i> Add Customer</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="filter-input" id="customer-search" placeholder="Search customers...">
+                    </div>
+                    <div class="orders-section">
+                        <div class="table-responsive">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Orders</th>
+                                        <th>Total Spent</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ANALYTICS PAGE ==================== -->
+            <div class="page" id="page-analytics">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <div>
+                            <h1>Analytics</h1>
+                            <p class="subtitle">Deep dive into your store's performance</p>
+                        </div>
+                        <select class="chart-select" id="analytics-period">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30" selected>Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                        </select>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon sales"><i class="ri-funds-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Conversion Rate</h3>
+                                <p>3.24%</p><span class="trend up"><i class="ri-arrow-up-line"></i> +0.5%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orders"><i class="ri-eye-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Page Views</h3>
+                                <p>48,392</p><span class="trend up"><i class="ri-arrow-up-line"></i> +18%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon customers"><i class="ri-shopping-basket-2-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Avg Order Value</h3>
+                                <p>$85.72</p><span class="trend down"><i class="ri-arrow-down-line"></i> -3%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon products"><i class="ri-refund-2-line"></i></div>
+                            <div class="stat-info">
+                                <h3>Return Rate</h3>
+                                <p>2.1%</p><span class="trend up"><i class="ri-arrow-up-line"></i> Improved</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="charts-grid">
+                        <div class="chart-card large">
+                            <div class="card-header">
+                                <h3>Sales Trend</h3>
+                            </div>
+                            <div class="chart-container"><canvas id="salesTrendChart"></canvas></div>
+                        </div>
+                        <div class="chart-card small">
+                            <div class="card-header">
+                                <h3>Traffic Sources</h3>
+                            </div>
+                            <div class="chart-container"><canvas id="trafficChart"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="chart-card" style="margin-top:20px;">
+                        <div class="card-header">
+                            <h3>Top Performing Products</h3>
+                        </div>
+                        <div class="chart-container" style="height:250px"><canvas id="topProductsChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SETTINGS PAGE ==================== -->
+            <div class="page" id="page-settings">
+                <div class="content-wrapper">
+                    <div class="section-header">
+                        <div>
+                            <h1>Settings</h1>
+                            <p class="subtitle">Manage your store preferences</p>
+                        </div>
+                        <button class="btn-primary" id="save-settings-btn"><i class="ri-save-line"></i> Save
+                            Changes</button>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="settings-sidebar">
+                            <button class="settings-tab active" data-tab="profile"><i class="ri-user-line"></i>
+                                Profile</button>
+                            <button class="settings-tab" data-tab="store"><i class="ri-store-line"></i> Store</button>
+                            <button class="settings-tab" data-tab="notifications"><i class="ri-notification-line"></i>
+                                Notifications</button>
+                            <button class="settings-tab" data-tab="security"><i class="ri-shield-keyhole-line"></i>
+                                Security</button>
+                            <button class="settings-tab" data-tab="appearance"><i class="ri-palette-line"></i>
+                                Appearance</button>
+                        </div>
+                        <div class="settings-content">
+                            <!-- Profile Tab -->
+                            <div class="settings-panel active" id="tab-profile">
+                                <h2>Profile Information</h2>
+                                <div class="profile-avatar-section">
+                                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff&size=100"
+                                        alt="Profile" id="profile-avatar">
+                                    <div>
+                                        <button class="btn-secondary"><i class="ri-upload-2-line"></i> Change
+                                            Photo</button>
+                                        <p>JPG, PNG up to 2MB</p>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group"><label>First Name</label><input type="text" value="Admin"
+                                            class="form-input"></div>
+                                    <div class="form-group"><label>Last Name</label><input type="text" value="User"
+                                            class="form-input"></div>
+                                    <div class="form-group"><label>Email</label><input type="email"
+                                            value="admin@qoult.com" class="form-input"></div>
+                                    <div class="form-group"><label>Phone</label><input type="tel" value="+1 234 567 890"
+                                            class="form-input"></div>
+                                    <div class="form-group full"><label>Bio</label><textarea class="form-input"
+                                            rows="3">Store administrator at Qoult Dev Studio.</textarea></div>
+                                </div>
+                            </div>
+                            <!-- Store Tab -->
+                            <div class="settings-panel" id="tab-store">
+                                <h2>Store Settings</h2>
+                                <div class="form-grid">
+                                    <div class="form-group full"><label>Store Name</label><input type="text"
+                                            value="Qoult Dev Studio" class="form-input"></div>
+                                    <div class="form-group full"><label>Store URL</label><input type="text"
+                                            value="https://qoult.store" class="form-input"></div>
+                                    <div class="form-group"><label>Currency</label>
+                                        <select class="form-input">
+                                            <option>USD ($)</option>
+                                            <option>EUR (€)</option>
+                                            <option>GBP (£)</option>
+                                            <option>PKR (₨)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group"><label>Timezone</label>
+                                        <select class="form-input">
+                                            <option>UTC-5 (EST)</option>
+                                            <option>UTC+0 (GMT)</option>
+                                            <option>UTC+5 (PKT)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group full"><label>Store Description</label><textarea
+                                            class="form-input"
+                                            rows="3">Premium e-commerce store built with Qoult.</textarea></div>
+                                </div>
+                            </div>
+                            <!-- Notifications Tab -->
+                            <div class="settings-panel" id="tab-notifications">
+                                <h2>Notification Preferences</h2>
+                                <div class="toggle-list">
+                                    <div class="toggle-item">
+                                        <div><strong>New Orders</strong>
+                                            <p>Get notified when a new order is placed</p>
+                                        </div><label class="toggle"><input type="checkbox" checked><span
+                                                class="slider"></span></label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <div><strong>Order Status Updates</strong>
+                                            <p>Get notified when order status changes</p>
+                                        </div><label class="toggle"><input type="checkbox" checked><span
+                                                class="slider"></span></label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <div><strong>Low Stock Alerts</strong>
+                                            <p>Alert when product stock falls below 10</p>
+                                        </div><label class="toggle"><input type="checkbox" checked><span
+                                                class="slider"></span></label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <div><strong>New Customer Registrations</strong>
+                                            <p>Know when new customers sign up</p>
+                                        </div><label class="toggle"><input type="checkbox"><span
+                                                class="slider"></span></label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <div><strong>Weekly Reports</strong>
+                                            <p>Receive weekly performance summary</p>
+                                        </div><label class="toggle"><input type="checkbox" checked><span
+                                                class="slider"></span></label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <div><strong>Marketing Emails</strong>
+                                            <p>Promotional and marketing notifications</p>
+                                        </div><label class="toggle"><input type="checkbox"><span
+                                                class="slider"></span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Security Tab -->
+                            <div class="settings-panel" id="tab-security">
+                                <h2>Security Settings</h2>
+                                <div class="form-grid">
+                                    <div class="form-group full"><label>Current Password</label><input type="password"
+                                            placeholder="Enter current password" class="form-input"></div>
+                                    <div class="form-group"><label>New Password</label><input type="password"
+                                            placeholder="New password" class="form-input" id="new-password"></div>
+                                    <div class="form-group"><label>Confirm Password</label><input type="password"
+                                            placeholder="Confirm password" class="form-input" id="confirm-password">
+                                    </div>
+                                </div>
+                                <div class="password-strength" id="password-strength" style="display:none">
+                                    <span>Password Strength: </span><span id="strength-label"></span>
+                                    <div class="strength-bar">
+                                        <div id="strength-fill"></div>
+                                    </div>
+                                </div>
+                                <div class="toggle-list" style="margin-top:20px">
+                                    <div class="toggle-item">
+                                        <div><strong>Two-Factor Authentication</strong>
+                                            <p>Add an extra layer of security</p>
+                                        </div><label class="toggle"><input type="checkbox"><span
+                                                class="slider"></span></label>
+                                    </div>
+                                    <div class="toggle-item">
+                                        <div><strong>Login Notifications</strong>
+                                            <p>Email on new login attempts</p>
+                                        </div><label class="toggle"><input type="checkbox" checked><span
+                                                class="slider"></span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Appearance Tab -->
+                            <div class="settings-panel" id="tab-appearance">
+                                <h2>Appearance</h2>
+                                <div class="appearance-options">
+                                    <div class="form-group"><label>Theme</label>
+                                        <div class="theme-options">
+                                            <button class="theme-btn active" data-theme="dark"><i
+                                                    class="ri-moon-line"></i> Dark</button>
+                                            <button class="theme-btn" data-theme="light"><i class="ri-sun-line"></i>
+                                                Light</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label>Accent Color</label>
+                                        <div class="color-options">
+                                            <button class="color-btn active" data-color="#3b82f6"
+                                                style="background:#3b82f6"></button>
+                                            <button class="color-btn" data-color="#10b981"
+                                                style="background:#10b981"></button>
+                                            <button class="color-btn" data-color="#f59e0b"
+                                                style="background:#f59e0b"></button>
+                                            <button class="color-btn" data-color="#ef4444"
+                                                style="background:#ef4444"></button>
+                                            <button class="color-btn" data-color="#8b5cf6"
+                                                style="background:#8b5cf6"></button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label>Sidebar Width</label>
+                                        <input type="range" min="200" max="320" value="260" class="form-range"
+                                            id="sidebar-width-range">
+                                        <span id="sidebar-width-val">260px</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Add New Product</h3>
+                <button class="modal-close" data-modal="product-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group full"><label>Product Name</label><input type="text" class="form-input"
+                            id="prod-name" placeholder="e.g. Nike Air Max"></div>
+                    <div class="form-group"><label>Category</label>
+                        <select class="form-input" id="prod-category">
+                            <option>Electronics</option>
+                            <option>Fashion</option>
+                            <option>Home</option>
+                            <option>Beauty</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Price ($)</label><input type="number" class="form-input"
+                            id="prod-price" placeholder="0.00"></div>
+                    <div class="form-group"><label>Stock</label><input type="number" class="form-input" id="prod-stock"
+                            placeholder="0"></div>
+                    <div class="form-group"><label>Status</label>
+                        <select class="form-input" id="prod-status">
+                            <option>In Stock</option>
+                            <option>Low Stock</option>
+                            <option>Out of Stock</option>
+                        </select>
+                    </div>
+                    <div class="form-group full"><label>Description</label><textarea class="form-input" id="prod-desc"
+                            rows="3" placeholder="Product description..."></textarea></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" data-modal="product-modal">Cancel</button>
+                <button class="btn-primary" id="save-product-btn">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="order-modal-title">Order Details</h3>
+                <button class="modal-close" data-modal="order-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body" id="order-modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn-secondary" data-modal="order-modal">Close</button>
+                <button class="btn-primary" id="update-order-status-btn">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal" style="max-width:400px">
+            <div class="modal-header">
+                <h3 id="confirm-title">Confirm Action</h3>
+                <button class="modal-close" data-modal="confirm-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" data-modal="confirm-modal">Cancel</button>
+                <button class="btn-danger" id="confirm-yes-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Overlay for sidebar on mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
